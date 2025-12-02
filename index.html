@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JulyanaDay</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      transition: background 1s, color 1s;
+    }
+
+    .container {
+      position: relative;
+      width: 240px;
+      height: 220px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      top: 40px;
+      left: 60px;
+      background: currentColor;
+      transform: rotate(-45deg);
+      transform-origin: center;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -60px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 60px;
+    }
+
+    .sun {
+      color: yellow;
+      animation: pulse 1s infinite;
+      z-index: 1;
+    }
+
+    .moon {
+      color: black;
+      animation: eclipse 10s infinite linear;
+      z-index: 2;
+    }
+
+    @keyframes eclipse {
+      0% { left: -200px; }
+      100% { left: 320px; }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: rotate(-45deg) scale(1);
+      }
+      50% {
+        transform: rotate(-45deg) scale(1.05);
+      }
+    }
+
+    .message {
+      position: absolute;
+      bottom: 160px;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #ffe066;
+      font-weight: bold;
+      transition: color 1s;
+    }
+
+    .eclipse-active {
+      background: yellow !important;
+      color: black !important;
+    }
+
+    .eclipse-active .message {
+      color: black !important;
+    }
+
+  </style>
+  
+</head>
+<body>
+  <div class="container">
+    <div class="heart sun"></div>
+    <div class="heart moon" id="moon"></div>
+  </div>
+  <div class="message">feliz vida, meu sol! eu te amo.</div>
+
+  <script>
+    const moon = document.getElementById('moon');
+    const body = document.body;
+
+    function toggleEclipse(active) {
+      body.classList.toggle('eclipse-active', active);
+    }
+
+    function updateEclipse() {
+      const moonRect = moon.getBoundingClientRect();
+      const containerRect = document.querySelector('.container').getBoundingClientRect();
+      const moonCenter = moonRect.left + moonRect.width / 2;
+      const containerCenter = containerRect.left + containerRect.width / 2;
+
+      const isEclipsing = Math.abs(moonCenter - containerCenter) < 40;
+      toggleEclipse(isEclipsing);
+    }
+
+    setInterval(updateEclipse, 100);
+  </script>
+</body>
+</html>
